@@ -1,0 +1,190 @@
+[
+  {
+    "fingerprint": "4528b46fb784",
+    "priority": "P1",
+    "why": "pushed to a remote and still in the current code",
+    "type": "stripe-live-key",
+    "provider": "Stripe",
+    "secret": "sk_liv\u2026Y9bC",
+    "first_seen": {
+      "commit": "ff4a174a80",
+      "date": "2026-04-11T12:00:00+05:30",
+      "author": "Demo Dev",
+      "path": "app/payments.py"
+    },
+    "last_added": {
+      "commit": "dd63828a21",
+      "date": "2026-06-01T18:00:00+05:30"
+    },
+    "commits": 2,
+    "paths": [
+      "app/payments.py",
+      "scripts/refund.py"
+    ],
+    "in_head": [
+      "app/payments.py",
+      "scripts/refund.py"
+    ],
+    "local_refs": [
+      "feature/deploy",
+      "main"
+    ],
+    "remote_refs": [
+      "origin/main"
+    ],
+    "rotate": [
+      "Roll the key in the Stripe dashboard (Developers > API keys); a rolled key can expire immediately.",
+      "Review API request logs since 2026-04-11 for unknown IPs."
+    ],
+    "purge": [
+      "git filter-repo --replace-text replacements.txt"
+    ]
+  },
+  {
+    "fingerprint": "e761fb911bed",
+    "priority": "P2",
+    "why": "pushed to a remote; removed from current code but still in history",
+    "type": "aws-access-key-id",
+    "provider": "AWS",
+    "secret": "AKIAQ7\u2026ZW3N",
+    "first_seen": {
+      "commit": "d217384cc9",
+      "date": "2026-03-02T10:00:00+05:30",
+      "author": "Demo Dev",
+      "path": "app/config.py"
+    },
+    "last_added": {
+      "commit": "d217384cc9",
+      "date": "2026-03-02T10:00:00+05:30"
+    },
+    "commits": 1,
+    "paths": [
+      "app/config.py"
+    ],
+    "in_head": [],
+    "local_refs": [
+      "feature/deploy",
+      "main"
+    ],
+    "remote_refs": [
+      "origin/main"
+    ],
+    "rotate": [
+      "Deactivate the access key in IAM (do not delete yet, so you can see last-used data).",
+      "Create a new key for the same principal and update every consumer and secret store.",
+      "Check CloudTrail for calls made with the old key since 2026-03-02.",
+      "Delete the old key once nothing uses it."
+    ],
+    "purge": [
+      "git filter-repo --replace-text replacements.txt"
+    ]
+  },
+  {
+    "fingerprint": "2bde3e82f643",
+    "priority": "P2",
+    "why": "pushed to a remote; removed from current code but still in history",
+    "type": "aws-secret-key",
+    "provider": "AWS",
+    "secret": "k9Xq2L\u20267Uix",
+    "first_seen": {
+      "commit": "d217384cc9",
+      "date": "2026-03-02T10:00:00+05:30",
+      "author": "Demo Dev",
+      "path": "app/config.py"
+    },
+    "last_added": {
+      "commit": "d217384cc9",
+      "date": "2026-03-02T10:00:00+05:30"
+    },
+    "commits": 1,
+    "paths": [
+      "app/config.py"
+    ],
+    "in_head": [],
+    "local_refs": [
+      "feature/deploy",
+      "main"
+    ],
+    "remote_refs": [
+      "origin/main"
+    ],
+    "rotate": [
+      "Deactivate the access key in IAM (do not delete yet, so you can see last-used data).",
+      "Create a new key for the same principal and update every consumer and secret store.",
+      "Check CloudTrail for calls made with the old key since 2026-03-02.",
+      "Delete the old key once nothing uses it."
+    ],
+    "purge": [
+      "git filter-repo --replace-text replacements.txt"
+    ]
+  },
+  {
+    "fingerprint": "b9fb88b4e5eb",
+    "priority": "P3",
+    "why": "only in local refs so far; rotate if the repo was ever shared, and purge before pushing",
+    "type": "db-url-password",
+    "provider": "Database",
+    "secret": "postgresql://app:****@db.internal",
+    "first_seen": {
+      "commit": "9f65434add",
+      "date": "2026-07-15T11:00:00+05:30",
+      "author": "Demo Dev",
+      "path": "deploy/env.sh"
+    },
+    "last_added": {
+      "commit": "9f65434add",
+      "date": "2026-07-15T11:00:00+05:30"
+    },
+    "commits": 1,
+    "paths": [
+      "deploy/env.sh"
+    ],
+    "in_head": [],
+    "local_refs": [
+      "feature/deploy"
+    ],
+    "remote_refs": [],
+    "rotate": [
+      "Change the database user's password (or create a new user and drop the old one).",
+      "Restrict network access to the database and check its logs since 2026-07-15."
+    ],
+    "purge": [
+      "git filter-repo --replace-text replacements.txt"
+    ]
+  },
+  {
+    "fingerprint": "c18f126ec92a",
+    "priority": "P3",
+    "why": "only in local refs so far; rotate if the repo was ever shared, and purge before pushing",
+    "type": "private-key",
+    "provider": "Private key",
+    "secret": "private key block (OPENSSH)",
+    "first_seen": {
+      "commit": "9f65434add",
+      "date": "2026-07-15T11:00:00+05:30",
+      "author": "Demo Dev",
+      "path": "deploy/id_ed25519"
+    },
+    "last_added": {
+      "commit": "9f65434add",
+      "date": "2026-07-15T11:00:00+05:30"
+    },
+    "commits": 1,
+    "paths": [
+      "deploy/id_ed25519"
+    ],
+    "in_head": [],
+    "local_refs": [
+      "feature/deploy"
+    ],
+    "remote_refs": [],
+    "rotate": [
+      "Treat the key pair as compromised: generate a new pair.",
+      "Replace the public key everywhere it is trusted (authorized_keys, deploy keys, TLS, signing).",
+      "Revoke any certificate issued for the old key."
+    ],
+    "purge": [
+      "git filter-repo --invert-paths --path 'deploy/id_ed25519'"
+    ]
+  }
+]
